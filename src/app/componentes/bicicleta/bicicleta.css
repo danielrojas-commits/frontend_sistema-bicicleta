@@ -1,0 +1,78 @@
+.btn-yellow {
+    color: white;
+    background-color: #FFD700;
+    border-color: #FFD700;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-yellow:hover {
+    color: white;
+    background-color: #E6C200;
+    border-color: #E6C200;
+}
+
+.btn-yellow:active,
+.btn-yellow:focus {
+    color: white;
+    background-color: #CCA900;
+    border-color: #CCA900;
+    box-shadow: 0 0 0 0.25rem rgba(255, 215, 0, 0.25);
+}
+
+.btn-orange {
+    color: white;
+    background-color: #FF6600;
+    border-color: #FF6600;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-orange:hover {
+    color: white;
+    background-color: #E65C00;
+    border-color: #E65C00;
+}
+
+.btn-orange:active,
+.btn-orange:focus {
+    color: white;
+    background-color: #CC5200;
+    border-color: #CC5200;
+    box-shadow: 0 0 0 0.25rem rgba(255, 102, 0, 0.25);
+}
+
+.button-thick {
+    padding: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    height: 6cm;
+    position: relative;
+    overflow: hidden;
+}
+
+.button-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.button-icon {
+    width: 3cm;
+    height: 3cm;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+    z-index: 1;
+}
+
+span {
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}

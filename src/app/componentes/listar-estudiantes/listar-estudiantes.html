@@ -1,0 +1,71 @@
+<app-header></app-header>
+
+<div class="container mt-4">
+	<h3 class="mb-4">Listado de Estudiantes</h3>
+
+	<div class="mb-3 d-flex gap-2 align-items-center">
+		<input [(ngModel)]="searchRut" class="form-control w-auto" placeholder="Ingrese RUT para buscar" />
+		<button class="btn btn-warning" (click)="buscar()">Buscar</button>
+		<button class="btn btn-warning" (click)="cargarEstudiantes()">Actualizar lista</button>
+		<div class="ms-auto">
+			<small class="text-muted">Total: {{ estudiantes.length }}</small>
+		</div>
+	</div>
+
+	<div *ngIf="cargando" class="mb-3">Cargando estudiantes...</div>
+	<div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+	
+	<div *ngIf="selected" class="card mb-3">
+		<div class="card-body">
+			<h5 class="card-title">Seleccionado: {{ selected.nombre }} {{ selected.apellido }} ({{ selected.rut }})</h5>
+			<div *ngIf="!editMode">
+				<p class="mb-2"><strong>Correo:</strong> {{ selected.correo }}</p>
+				<button class="btn btn-outline-primary me-2" (click)="iniciarEdicion()">Editar</button>
+				<button class="btn btn-danger" (click)="eliminar()">Eliminar</button>
+			</div>
+
+			<div *ngIf="editMode">
+				<div class="row g-2">
+					<div class="col-md-4">
+						<label class="form-label">RUT (no editable)</label>
+						<input class="form-control" [value]="selected?.rut" disabled />
+					</div>
+					<div class="col-md-4">
+						<label class="form-label">Nombre</label>
+						<input class="form-control" [(ngModel)]="editNombre" />
+					</div>
+					<div class="col-md-4">
+						<label class="form-label">Apellido</label>
+						<input class="form-control" [(ngModel)]="editApellido" />
+					</div>
+					<div class="col-md-6 mt-2">
+						<label class="form-label">Correo</label>
+						<input class="form-control" [(ngModel)]="editCorreo" type="email" />
+					</div>
+				</div>
+				<div class="mt-3">
+					<button class="btn btn-success me-2" (click)="actualizar()">Guardar</button>
+					<button class="btn btn-secondary" (click)="editMode = false">Cancelar</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div *ngIf="!cargando && estudiantes.length === 0" class="alert alert-info">No hay estudiantes registrados.</div>
+
+	<div class="row g-3">
+		<div class="col-12 col-md-4" *ngFor="let est of estudiantes">
+			<div class="card h-100">
+				<div class="card-body">
+					<h5 class="card-title">{{ est.nombre }} {{ est.apellido }}</h5>
+					<p class="card-text"><strong>RUT:</strong> {{ est.rut }}</p>
+					<p class="card-text"><strong>Correo:</strong> {{ est.correo }}</p>
+					<div class="mt-2">
+						<button class="btn btn-sm btn-outline-primary me-2" (click)="searchRut = est.rut; buscar()">Seleccionar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

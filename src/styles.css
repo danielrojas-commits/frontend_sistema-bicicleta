@@ -1,0 +1,82 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-image: url('assets/lafoto.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    width: 100%;
+    height: 100vh;
+}
+
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8); 
+    z-index: -1;
+}
+
+
+.container {
+    background-color: transparent;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+
+form {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+
+.card {
+    background-color: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+
+.card-title {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.card-text {
+    color: #34495e;
+}
+
+
+.row.g-4 {
+    margin: -1rem;
+}
+
+.row.g-4 > [class*="col-"] {
+    padding: 1rem;
+}
+h1, h2, h3, h4, h5, h6, p, label, span {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+
+body::before {
+    background-color: rgba(255, 255, 255, 0.5); 
+}

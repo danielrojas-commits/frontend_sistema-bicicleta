@@ -1,0 +1,89 @@
+<app-header></app-header>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Registrar Bicicleta</h2>
+        <a routerLink="/bicicleta" class="btn btn-secondary">Volver</a>
+    </div>
+
+    <div class="alert alert-success alert-dismissible fade show" *ngIf="mensaje">
+        <strong>¡Éxito!</strong> {{ mensaje }}
+    </div>
+
+    <div class="alert alert-danger alert-dismissible fade show" *ngIf="error">
+        <strong>Error:</strong> {{ error }}
+        <button type="button" class="btn-close" (click)="error = ''"></button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #bicicletaForm="ngForm" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label for="rut" class="form-label">RUT del Estudiante *</label>
+            <input type="text" class="form-control" id="rut" name="rut" 
+                   [(ngModel)]="bicicleta.rut" required
+                   #rutInput="ngModel"
+                   [class.is-invalid]="rutInput.invalid && (rutInput.dirty || rutInput.touched)">
+            <div class="invalid-feedback" *ngIf="rutInput.invalid && (rutInput.dirty || rutInput.touched)">
+                El RUT es requerido
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="marca" class="form-label">Marca *</label>
+            <input type="text" class="form-control" id="marca" name="marca" 
+                   [(ngModel)]="bicicleta.marca" required
+                   #marcaInput="ngModel"
+                   [class.is-invalid]="marcaInput.invalid && (marcaInput.dirty || marcaInput.touched)">
+            <div class="invalid-feedback" *ngIf="marcaInput.invalid && (marcaInput.dirty || marcaInput.touched)">
+                La marca es requerida
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="modelo" class="form-label">Modelo *</label>
+            <input type="text" class="form-control" id="modelo" name="modelo" 
+                   [(ngModel)]="bicicleta.modelo" required
+                   #modeloInput="ngModel"
+                   [class.is-invalid]="modeloInput.invalid && (modeloInput.dirty || modeloInput.touched)">
+            <div class="invalid-feedback" *ngIf="modeloInput.invalid && (modeloInput.dirty || modeloInput.touched)">
+                El modelo es requerido
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="color" class="form-label">Color *</label>
+            <input type="text" class="form-control" id="color" name="color" 
+                   [(ngModel)]="bicicleta.color" required
+                   #colorInput="ngModel"
+                   [class.is-invalid]="colorInput.invalid && (colorInput.dirty || colorInput.touched)">
+            <div class="invalid-feedback" *ngIf="colorInput.invalid && (colorInput.dirty || colorInput.touched)">
+                El color es requerido
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="estacionamiento" class="form-label">Estacionamiento *</label>
+            <input type="text" class="form-control" id="estacionamiento" name="estacionamiento" 
+                   [(ngModel)]="bicicleta.estacionamiento" required
+                   #estacionamientoInput="ngModel"
+                   [class.is-invalid]="estacionamientoInput.invalid && (estacionamientoInput.dirty || estacionamientoInput.touched)">
+            <div class="invalid-feedback" *ngIf="estacionamientoInput.invalid && (estacionamientoInput.dirty || estacionamientoInput.touched)">
+                El estacionamiento es requerido
+            </div>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary"
+                    [disabled]="!bicicletaForm.form.valid || registrando">
+                <span *ngIf="!registrando">Registrar Bicicleta</span>
+                <span *ngIf="registrando">
+                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                    Registrando...
+                </span>
+            </button>
+        </div>
+    </form>
+
+    <div class="mt-3">
+        <small class="text-muted">* Campos requeridos</small>
+    </div>
+</div>

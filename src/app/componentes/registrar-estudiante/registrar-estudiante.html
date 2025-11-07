@@ -1,0 +1,50 @@
+<app-header></app-header>
+
+<div class="container mt-4">
+	<div class="row justify-content-center">
+		<div class="col-md-8">
+			<div class="card p-4 shadow-sm">
+				<h3 class="mb-3">Registrar Estudiante</h3>
+
+				<form [formGroup]="estudianteForm" (ngSubmit)="enviar()">
+					<div class="mb-3">
+						<label class="form-label">Nombre</label>
+						<input type="text" class="form-control" formControlName="nombre" placeholder="Nombre">
+						<div class="text-danger small mt-1" *ngIf="estudianteForm.get('nombre')?.invalid && estudianteForm.get('nombre')?.touched">
+							El nombre es obligatorio
+						</div>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Apellido</label>
+						<input type="text" class="form-control" formControlName="apellido" placeholder="Apellido">
+						<div class="text-danger small mt-1" *ngIf="estudianteForm.get('apellido')?.invalid && estudianteForm.get('apellido')?.touched">
+							El apellido es obligatorio
+						</div>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">RUT</label>
+						<input type="text" class="form-control" formControlName="rut" placeholder="12.345.678-9">
+						<div class="text-danger small mt-1" *ngIf="estudianteForm.get('rut')?.invalid && estudianteForm.get('rut')?.touched">
+							El RUT es obligatorio
+						</div>
+					</div>
+
+					<div class="mb-3">
+						<label class="form-label">Correo</label>
+						<input type="email" class="form-control" formControlName="correo" placeholder="correo@ejemplo.com">
+						<div class="text-danger small mt-1" *ngIf="estudianteForm.get('correo')?.invalid && estudianteForm.get('correo')?.touched">
+							Ingrese un correo válido
+						</div>
+					</div>
+
+					<div class="d-flex gap-2">
+						<button type="submit" class="btn btn-primary" [disabled]="estudianteForm.invalid">Registrar</button>
+						<button type="button" class="btn btn-secondary" (click)="estudianteForm.reset()">Limpiar</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>

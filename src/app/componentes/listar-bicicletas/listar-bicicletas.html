@@ -1,0 +1,65 @@
+<app-header></app-header>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Bicicletas Registradas</h2>
+        <div class="d-flex">
+            <div class="input-group me-2">
+                <input type="text" class="form-control" placeholder="Buscar por RUT" [(ngModel)]="rutBusqueda" name="rutBusqueda">
+                <button class="btn btn-warning" (click)="buscarPorRut()">Buscar por RUT</button>
+            </div>
+            <button class="btn btn-warning me-2" (click)="cargarBicicletas()">Actualizar lista</button>
+            <a routerLink="/bicicleta" class="btn btn-secondary">Volver</a>
+        </div>
+    </div>
+
+ 
+    <div class="text-center my-4" *ngIf="cargando">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2">Cargando bicicletas...</p>
+    </div>
+
+
+    <div class="alert alert-danger" *ngIf="error">
+        <h4 class="alert-heading">Error</h4>
+        <p>{{ error }}</p>
+    </div>
+
+ 
+    <div class="row g-4" *ngIf="!cargando && !error">
+        <div class="col-md-4" *ngFor="let bicicleta of bicicletas">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ bicicleta.marca }} {{ bicicleta.modelo }}</h5>
+
+                   
+                    <div class="card-text" *ngIf="editingId !== bicicleta._id">
+                        <ul class="list-unstyled">
+                            <li><strong>ID:</strong> {{ bicicleta._id || '—' }}</li>
+                            <li><strong>RUT:</strong> {{ bicicleta.rut }}</li>
+                            <li><strong>Color:</strong> {{ bicicleta.color }}</li>
+                            <li><strong>Estacionamiento:</strong> {{ bicicleta.estacionamiento }}</li>
+                            <li><strong>Fecha de registro:</strong> {{ bicicleta.fechaRegistro | date:'dd/MM/yyyy' }}</li>
+                        </ul>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="text-center mt-4" *ngIf="!cargando && !error && bicicletas.length === 0">
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i>
+            No hay bicicletas registradas en el sistema.
+        </div>
+        <a routerLink="/registrar-bicicleta" class="btn btn-primary mt-3">
+            Registrar una bicicleta
+        </a>
+    </div>
+</div>
